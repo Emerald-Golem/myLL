@@ -4,10 +4,22 @@ public class myLLNodeSingly <T> {
 
     public myLLNodeSingly(T v){
         this.value = v;
+        this.next = null;
     }
 
-    public myLLNodeSingly(T v, myLLNodeSingly<T> n){
-        this.value = v;
+    public void setValue(T v){
+        this.value =v;
+    }
+
+    public void setNext(myLLNodeSingly<T> n){
         this.next = n;
+    }
+
+    public T getValue(){
+        return this.value;
+    }
+
+    public myLLNodeSingly<T> getNext(){
+        return this.next;
     }
 }

@@ -1,0 +1,44 @@
+public class myLLSingly <T>{
+    private myLLNodeSingly<T> head;
+
+    public void add(int index, T value){
+        myLLNodeSingly<T> newNode = new myLLNodeSingly<T>(value);
+        newNode.setNext(getNode(index));
+        getNode(index-1).setNext(newNode);
+    }
+    public void set(int index, T value){
+        getNode(index).setValue(value);
+    }
+    public myLLNodeSingly<T> getNode(int index){
+        myLLNodeSingly<T> temp = head;
+        int count=0;
+        while(temp.getNext()!=null&&count<index) {
+            temp = temp.getNext();
+            count++;
+        }
+        return temp;
+    }
+    public T get(int index){
+        return getNode(index).getValue();
+    }
+    public int getIndex(T value){
+        myLLNodeSingly<T> temp = head;
+        int count=0;
+        while(temp.getNext()!=null){
+            if(temp.getValue().equals(value)){
+                return count;
+            }
+            temp = temp.getNext();
+            count++;
+        }
+        return -1;
+    }
+    public void remove(int index){
+        getNode(index-1).setNext(getNode(index+1));
+    }
+    public void remove(T value){
+        while(getIndex(value)!=-1){
+            getNode(getIndex(value)-1).setNext(getNode(getIndex(value)+1));
+        }
+    }
+}
