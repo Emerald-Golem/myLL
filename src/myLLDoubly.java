@@ -51,6 +51,7 @@ public class myLLDoubly <T>{
     }
     public void remove(int index){
         if(index!=0) {
+            getNode(index + 1).setPrev(getNode(index - 1));
             getNode(index - 1).setNext(getNode(index + 1));
         }else{
             head= head.getNext();
@@ -61,6 +62,7 @@ public class myLLDoubly <T>{
             head=head.getNext();
         }else {
             while (getIndex(value) != -1) {
+                getNode(getIndex(value) + 1).setPrev(getNode(getIndex(value) - 1));
                 getNode(getIndex(value) - 1).setNext(getNode(getIndex(value) + 1));
             }
         }
