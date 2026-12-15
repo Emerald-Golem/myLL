@@ -1,10 +1,18 @@
 public class myLLSingly <T>{
     private myLLNodeSingly<T> head;
 
+    public myLLSingly(){
+        head= null;
+    }
+
     public void add(int index, T value){
         if(head==null){
             head = new myLLNodeSingly<>(value);
-        }else {
+        }else if(index==0) {
+            myLLNodeSingly<T> newNode = new myLLNodeSingly<T>(value);
+            newNode.setNext(head);
+            head= newNode;
+        }else{
             myLLNodeSingly<T> newNode = new myLLNodeSingly<T>(value);
             newNode.setNext(getNode(index-1).getNext());
             getNode(index - 1).setNext(newNode);
