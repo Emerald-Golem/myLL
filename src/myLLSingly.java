@@ -19,7 +19,9 @@ public class myLLSingly <T>{
         }
     }
     public void set(int index, T value){
-        getNode(index).setValue(value);
+        if(index>=0&&getNode(index)!=null){
+            getNode(index).setValue(value);
+        }
     }
     public myLLNodeSingly<T> getNode(int index){
         myLLNodeSingly<T> temp = head;
@@ -34,7 +36,10 @@ public class myLLSingly <T>{
         return temp;
     }
     public T get(int index){
-        return getNode(index).getValue();
+        if(index>=0&&getNode(index)!=null) {
+            return getNode(index).getValue();
+        }
+        return null;
     }
     public int getIndex(T value){
         myLLNodeSingly<T> temp = head;
@@ -49,10 +54,12 @@ public class myLLSingly <T>{
         return -1;
     }
     public void remove(int index){
-        if(index!=0) {
-            getNode(index - 1).setNext(getNode(index + 1));
-        }else{
-            head= head.getNext();
+        if(index>=0&&getNode(index)!=null) {
+            if (index != 0) {
+                getNode(index - 1).setNext(getNode(index + 1));
+            } else {
+                head = head.getNext();
+            }
         }
     }
     public void remove(T value){
